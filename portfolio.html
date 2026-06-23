@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مصطفى إبراهيم | مصمم واجهات وتجربة المستخدم Senior UI/UX Designer</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --accent-color: #38bdf8;
+            --accent-gradient: linear-gradient(135deg, #38bdf8 0%, #3b82f6 100%);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --card-border: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 120px 20px 60px 20px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            align-items: center;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .hero-text h2 {
+            font-size: 24px;
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            max-width: 600px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .cta-buttons {
+                justify-content: center;
+            }
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: #000;
+            font-weight: 700;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--text-muted);
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            position: relative;
+            justify-self: center;
+        }
+
+        .avatar-container {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            padding: 7px;
+            background: var(--accent-gradient);
+            box-shadow: 0 0 40px rgba(56, 189, 248, 0.2);
+        }
+
+        .avatar-placeholder {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 4px solid var(--bg-primary);
+            color: var(--text-muted);
+            font-size: 14px;
+            text-align: center;
+            position: relative;
+        }
+
+        .avatar-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Section Global */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-gradient);
+            border-radius: 2px;
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            position: relative;
+            border-right: 2px solid var(--bg-secondary);
+            padding-right: 30px;
+            margin-right: 10px;
+        }
+
+        .timeline-item {
+            position: relative;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            right: -37px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            border: 3px solid var(--bg-primary);
+        }
+
+        .job-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 25px;
+            backdrop-filter: blur(6px);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .job-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .job-company {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .job-date {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .job-desc {
+            color: var(--text-muted);
+            font-size: 15px;
+            list-style-position: inside;
+        }
+
+        .job-desc li {
+            margin-bottom: 8px;
+        }
+
+        /* Skills Grid */
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .skills-category {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .category-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: var(--accent-color);
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill-badge {
+            background: var(--bg-secondary);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .skill-badge:hover {
+            border-color: var(--accent-color);
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-color);
+        }
+
+        /* Portfolio Projects */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-img-placeholder {
+            height: 200px;
+            background: linear-gradient(45deg, #1e293b, #0f172a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-weight: 600;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .project-info {
+            padding: 25px;
+        }
+
+        .project-metrics {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-color);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .project-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .project-text {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 50px;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .contact-item {
+            padding: 20px;
+            background: var(--bg-primary);
+            border-radius: 8px;
+            border: 1px solid var(--card-border);
+        }
+
+        .contact-label {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .contact-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .contact-value a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 14px;
+            border-top: 1px solid var(--card-border);
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">مصطفى إبراهيم</div>
+            <ul class="nav-links">
+                <li><a href="#hero">الرئيسية</a></li>
+                <li><a href="#experience">الخبرات</a></li>
+                <li><a href="#skills">المهارات</a></li>
+                <li><a href="#portfolio">معرض الأعمال</a></li>
+                <li><a href="#education">التعليم</a></li>
+                <li><a href="#contact">اتصل بي</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-grid">
+            <div class="hero-text">
+                <h1>مصطفى إبراهيم</h1>
+                <h2>Senior UI/UX Designer</h2>
+                <p>مصمم واجهات وتجربة مستخدم شغوف ومبتكر مع خبرة تزيد عن 5 سنوات في تحويل الأفكار المعقدة إلى تصميمات رقمية سلسة وجذابة تحقق أهداف الأعمال وتلبي تطلعات المستخدمين.</p>
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn btn-primary">تواصل معي</a>
+                    <a href="#portfolio" class="btn btn-secondary">عرض الأعمال</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="avatar-container">
+                    <div class="avatar-placeholder">
+                        <!-- هنا يمكنك وضع صورتك مباشرة -->
+                        <div style="padding: 20px;">قم باستبدال هذا النص بملف الصورة الشخصية <code><img src="./Screenshot 2026-06-23 013150.png" alt="صورة شخصية"></code></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <h2 class="section-title">الخبرات المهنية</h2>
+        <div class="timeline">
+            
+            <div class="timeline-item">
+                <div class="job-card">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">مصمم واجهات وتجربة مستخدم أقدم (Senior UI/UX Designer)</div>
+                            <div class="job-company">شركة الحلول الرقمية المتقدمة - الرياض</div>
+                        </div>
+                        <div class="job-date">يناير 2023 - الحالي</div>
+                    </div>
+                    <ul class="job-desc">
+                        <li>قيادة مرحلة التصميم لإعادة بناء تطبيق المنصة بالكامل، مما ساهم في تحسين معدل الاحتفاظ بالمستخدمين (Retention Rate) بنسبة 30%.</li>
+                        <li>بناء وتطوير نظام تصميم موحد (Design System) متكامل ساعد في تسريع عملية التطوير البرمجي بنسبة 45%.</li>
+                        <li>إجراء جلسات بحثية واختبارات لسهولة الاستخدام مع مستخدمين حقيقيين واستخراج تحليلات ساهمت في تطوير المنتج.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="job-card">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">مصمم واجهات مستخدم (UI Designer)</div>
+                            <div class="job-company">مؤسسة الإبداع التقني - جدة</div>
+                        </div>
+                        <div class="job-date">مارس 2021 - ديسمبر 2022</div>
+                    </div>
+                    <ul class="job-desc">
+                        <li>تصميم واجهات مواقع وتطبيقات متجاوبة بالكامل باستخدام أحدث معايير تجربة المستخدم.</li>
+                        <li>إنشاء نماذج تفاعلية عالية الدقة (High-Fidelity Prototypes) لتقديم العروض التوضيحية لأصحاب المصلحة والمطورين.</li>
+                        <li>التعاون المستمر مع المطورين لضمان تنفيذ التصاميم بدقة وجودة عالية في المنتج النهائي.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title">الأدوات والمهارات</h2>
+        <div class="skills-container">
+            
+            <div class="skills-category">
+                <div class="category-title">أدوات التصميم (Design Tools)</div>
+                <div class="skills-list">
+                    <div class="skill-badge">Figma</div>
+                    <div class="skill-badge">Adobe XD</div>
+                    <div class="skill-badge">Sketch</div>
+                    <div class="skill-badge">Adobe Photoshop</div>
+                    <div class="skill-badge">Adobe Illustrator</div>
+                </div>
+            </div>
+
+            <div class="skills-category">
+                <div class="category-title">المهارات والأساليب (UX Methods)</div>
+                <div class="skills-list">
+                    <div class="skill-badge">أبحاث المستخدم (User Research)</div>
+                    <div class="skill-badge">النماذج التفاعلية (Prototyping)</div>
+                    <div class="skill-badge">التفكير الإبداعي والتحليلي</div>
+                    <div class="skill-badge">التواصل الفعال وعرض الأفكار</div>
+                    <div class="skill-badge">التعاون مع فرق العمل</div>
+                    <div class="skill-badge">التعاطف مع المستخدم (User Empathy)</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio">
+        <h2 class="section-title">أبرز المشاريع والنجاحات</h2>
+        <div class="portfolio-grid">
+            
+            <div class="project-card">
+                <div class="project-img-placeholder">تطبيق المنصة الرقمية (إعادة بناء)</div>
+                <div class="project-info">
+                    <div class="project-metrics">Retention Rate +30%</div>
+                    <h3 class="project-title">تطبيق شركة الحلول الرقمية</h3>
+                    <p class="project-text">إعادة هيكلة وتصميم تجربة المستخدم بالكامل لتطبيق المنصة، مع التركيز على تبسيط رحلة العميل وإجراء اختبارات سهولة الاستخدام الحية.</p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img-placeholder">نظام التصميم الموحد (Design System)</div>
+                <div class="project-info">
+                    <div class="project-metrics">سرعة تطوير +45%</div>
+                    <h3 class="project-title">بناء وتطوير نظام التصميم الموحد</h3>
+                    <p class="project-text">إنشاء مكتبة عناصر تفاعلية متكاملة ومتوافقة بالكامل مع المطورين لتسريع الإنتاجية وضمان اتساق الهوية البصرية للمنتجات.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section id="education">
+        <h2 class="section-title">التعليم والشهادات الأكاديمية</h2>
+        <div class="skills-container">
+            
+            <div class="skills-category">
+                <div class="category-title">الشهادات الاحترافية</div>
+                <ul style="list-style: none; padding: 0; color: var(--text-muted);">
+                    <li style="margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 10px;">
+                        <strong style="color: var(--text-main); display: block;">شهادة تجربة المستخدم الاحترافية من Google</strong>
+                        عام الحصول عليها: 2022
+                    </li>
+                    <li>
+                        <strong style="color: var(--text-main); display: block;">شهادة Interaction Design Foundation (IxDF)</strong>
+                        متخصصة في تصميم التفاعل الرقمي
+                    </li>
+                </ul>
+            </div>
+
+            <div class="skills-category">
+                <div class="category-title">التعليم الأكاديمي</div>
+                <div style="color: var(--text-muted);">
+                    <strong style="color: var(--text-main); font-size: 18px; display: block; margin-bottom: 5px;">بكالوريوس في التصميم الجرافيكي والوسائط الرقمية</strong>
+                    <div>جامعة الملك سعود - الرياض</div>
+                    <div style="font-size: 14px; margin-top: 5px; color: var(--accent-color);">الفترة: 2016 - 2020</div>
+                    <p style="margin-top: 10px; font-size: 14px;">تخرجت بمرتبة الشرف، مع التركيز على تصميم التفاعل الرقمي وتجربة المستخدم وعلم نفس الألوان في الويب.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="contact-section">
+            <h2 style="font-size: 28px; font-weight: 800; margin-bottom: 15px;">دعنا نبني شيئاً رائعاً معاً!</h2>
+            <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 30px auto;">أنا متاح دائماً لمناقشة المشاريع الجديدة، فرص العمل، أو حتى لتبادل الأفكار الملهمة في عالم التصميم الرقمي.</p>
+            
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-label">البريد الإلكتروني</div>
+                    <a href="mailto:mostafa.ebrahim@email.com" class="contact-value">mostafa.ebrahim@email.com</a>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">الهاتف</div>
+                    <div class="contact-value" style="direction: ltr;">+966 50 000 0000</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">الموقع الحالي</div>
+                    <div class="contact-value">الرياض، المملكة العربية السعودية</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">لينكد إن</div>
+                    <a href="https://linkedin.com/in/mostafa-uiux" target="_blank" class="contact-value">mostafa-uiux</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © مصطفى إبراهيم 2026</p>
+    </footer>
+
+</body>
+</html>
